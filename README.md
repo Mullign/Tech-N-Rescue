@@ -2,10 +2,13 @@
 
 A full-stack web application for **nonprofit and volunteer tech repair programs**. Track donated devices from **intake** through **repair** (notes, parts, assignments) to **final distribution** to people in need— with role-based access for admins, volunteers, and intake staff.
 
+This project is meant to live in a **public** GitHub repository (portfolio / reference implementation). Before you push, read [Public repo checklist](#public-repo-checklist).
+
 ---
 
 ## Table of contents
 
+- [Public repo checklist](#public-repo-checklist)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Requirements](#requirements)
@@ -18,7 +21,24 @@ A full-stack web application for **nonprofit and volunteer tech repair programs*
 - [API reference](#api-reference)
 - [Production deployment](#production-deployment)
 - [Troubleshooting](#troubleshooting)
+- [Push to GitHub](#push-to-github)
 - [License](#license)
+
+---
+
+## Public repo checklist
+
+Because the repo is **public**, treat it like open source:
+
+| Do | Why |
+| -- | --- |
+| Keep **`.env` out of git** (only `.env.example` with placeholders) | Secrets must never be in the history |
+| Never commit real **database URLs**, **API keys**, or **production passwords** | Anyone can read them |
+| Use **strong `AUTH_SECRET`** and unique passwords in every deployed environment | Demo seed passwords are for **local dev only** |
+| Review **`git status`** before `git push` | Accidental file adds happen |
+| Add a **`LICENSE`** file if you want others to know how they may use the code | Clarity for visitors and employers |
+
+If you ever commit a secret, rotate it immediately and consider [GitHub’s guidance on removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 ---
 
@@ -259,19 +279,17 @@ If this folder is already a git repository with commits:
 
 3. If GitHub shows an empty repo with quick-setup instructions, use the **“push an existing repository”** block—same commands as above.
 
-With [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in (`gh auth login`), you can instead run from the project root:
+With [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in (`gh auth login`), create a **public** repo and push in one step:
 
 ```bash
 gh repo create tech-n-rescue-asset-tracker --public --source=. --remote=origin --push
 ```
 
-Use `--private` instead of `--public` if you prefer a private repository.
-
 ---
 
 ## License
 
-Use and modify for your nonprofit or portfolio. Add a proper `LICENSE` file if you open-source the repo publicly.
+[MIT](LICENSE) — permissive license, common for public portfolio projects. Update the copyright line in `LICENSE` if you want your name or organization there.
 
 ---
 
