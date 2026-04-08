@@ -1,65 +1,72 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-teal-50 to-slate-50">
+      <header className="border-b border-teal-100/80 bg-white/80 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+          <span className="text-lg font-semibold text-teal-900">
+            Tech n Rescue
+          </span>
+          <Link
+            href="/login"
+            className="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
+          >
+            Staff login
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </header>
+      <main className="mx-auto flex max-w-5xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
+        <p className="text-sm font-semibold uppercase tracking-wide text-teal-800">
+          Asset Intake &amp; Repair Tracker
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          From donation to distribution, keep every device accountable.
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+          A lightweight operations hub for volunteer repair programs: log donated
+          hardware at intake, coordinate repairs and parts, then record when
+          devices reach neighbors who need them.
+        </p>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              title: "Intake",
+              body: "Capture donor details, condition, and serials in one place.",
+            },
+            {
+              title: "Repair",
+              body: "Assign volunteers, add notes, and track parts and costs.",
+            },
+            {
+              title: "Impact",
+              body: "Log distributions and see readiness at a glance.",
+            },
+          ].map((item) => (
+            <li
+              key={item.title}
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+            >
+              <h2 className="font-semibold text-slate-900">{item.title}</h2>
+              <p className="mt-2 text-sm text-slate-600">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 flex flex-wrap gap-4">
+          <Link
+            href="/login"
+            className="inline-flex rounded-md bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Sign in to dashboard
+          </Link>
+          <span className="self-center text-sm text-slate-500">
+            For authorized nonprofit &amp; volunteer staff
+          </span>
         </div>
       </main>
+      <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+        Tech n Rescue · nonprofit device repair workflow
+      </footer>
     </div>
   );
 }

@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VOLUNTEER
+  INTAKE_STAFF
+}
+
+enum DeviceStatus {
+  RECEIVED
+  DIAGNOSING
+  REPAIRING
+  WAITING_ON_PARTS
+  READY
+  DISTRIBUTED
+  RECYCLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  devicesCreated  Device[]       @relation("CreatedDevices")
+  devicesAssigned Device[]       @relation("AssignedDevices")
+  repairNotes     RepairNote[]
+  partsAdded      PartsUsed[]
+  distributions   Distribution[] @relation("DistributionRecorder")
+}
+
+model Device {
+  id           String       @id @default(cuid())
+  deviceType   String
+  brand        String
+  model        String
+  serialNumber String?
+  condition    String
+  donorName    String?
+  donorContact String?
+  intakeNotes  String?
+  status       DeviceStatus @default(RECEIVED)
+  intakeDate   DateTime     @default(now())
+  createdById  String
+  assignedToId String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  createdBy     User           @relation("CreatedDevices", fields: [createdById], references: [id])
+  assignedTo    User?          @relation("AssignedDevices", fields: [assignedToId], references: [id])
+  repairNotes   RepairNote[]
+  partsUsed     PartsUsed[]
+  distributions Distribution[]
+}
+
+model RepairNote {
+  id        String   @id @default(cuid())
+  deviceId  String
+  userId    String
+  note      String
+  createdAt DateTime @default(now())
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([deviceId])
+}
+
+model PartsUsed {
+  id        String   @id @default(cuid())
+  deviceId  String
+  partName  String
+  quantity  Int
+  cost      Decimal  @db.Decimal(10, 2)
+  addedById String
+  createdAt DateTime @default(now())
+
+  device  Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  addedBy User   @relation(fields: [addedById], references: [id])
+
+  @@index([deviceId])
+}
+
+model Distribution {
+  id               String   @id @default(cuid())
+  deviceId         String
+  recipientType    String
+  recipientName    String
+  distributionDate DateTime
+  notes            String?
+  recordedById     String
+
+  device     Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  recordedBy User   @relation("DistributionRecorder", fields: [recordedById], references: [id])
+
+  @@index([deviceId])
+  @@index([distributionDate])
+}
