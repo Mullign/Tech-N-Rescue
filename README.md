@@ -234,6 +234,41 @@ Hosted PostgreSQL options include Neon, Supabase, Railway, AWS RDS, etc.
 
 ---
 
+## Push to GitHub
+
+If this folder is already a git repository with commits:
+
+1. **Create an empty repository** on GitHub (no README/license if you are importing existing code):  
+   [github.com/new](https://github.com/new)
+
+2. **Add the remote and push** (replace `YOUR_USERNAME` and `YOUR_REPO`):
+
+   ```bash
+   cd tech-n-rescue-asset-tracker
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+   SSH:
+
+   ```bash
+   git remote add origin git@github.com:YOUR_USERNAME/YOUR_REPO.git
+   git push -u origin main
+   ```
+
+3. If GitHub shows an empty repo with quick-setup instructions, use the **“push an existing repository”** block—same commands as above.
+
+With [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in (`gh auth login`), you can instead run from the project root:
+
+```bash
+gh repo create tech-n-rescue-asset-tracker --public --source=. --remote=origin --push
+```
+
+Use `--private` instead of `--public` if you prefer a private repository.
+
+---
+
 ## License
 
 Use and modify for your nonprofit or portfolio. Add a proper `LICENSE` file if you open-source the repo publicly.
